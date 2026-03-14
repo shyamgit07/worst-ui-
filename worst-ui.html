@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8">help 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dr. Confusion's Hospital - Book Your Appointment</title>
     <style>
@@ -142,25 +142,9 @@
             background: #4caf50;
             height: 100%;
             position: relative;
-        }
-        .progress-bar::after {
-            content: "Uploading your X-rays to TikTok...";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: rotate-msg 2s linear infinite;
-        }
-        @keyframes rotate-msg {
-            0% { content: "Uploading your X-rays to TikTok..."; }
-            25% { content: "Processing your medical history..."; }
-            50% { content: "Contacting Dr. Confusion..."; }
-            75% { content: "Almost done..."; }
-            100% { content: "Error 404: Appointment not found"; }
         }
         .timer {
             font-size: 24px;
@@ -254,7 +238,7 @@
         <button type="button" onclick="cancelForm()">SUBMIT FORM</button>
     </form>
     <div class="progress">
-        <div class="progress-bar"></div>
+        <div class="progress-bar" id="progressBar"><span id="progressText">Uploading your X-rays to TikTok...</span></div>
     </div>
     <div class="timer" id="timer">00:00</div>
     <table class="appointment-table">
@@ -373,6 +357,14 @@
             if (time < 0) up = true;
             document.getElementById('timer').textContent = Math.floor(time / 60) + ':' + (time % 60).toString().padStart(2, '0');
         }, 1000);
+
+        // Progress text change
+        let progressIndex = 0;
+        const progressMessages = ["Uploading your X-rays to TikTok...", "Processing your medical history...", "Contacting Dr. Confusion...", "Almost done...", "Error 404: Appointment not found"];
+        setInterval(() => {
+            progressIndex = (progressIndex + 1) % progressMessages.length;
+            document.getElementById('progressText').textContent = progressMessages[progressIndex];
+        }, 2000);
 
         // Popups
         setTimeout(() => {
