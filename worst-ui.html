@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Confusion's Hospital - Book Your Appointment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            animation: shake 0.1s infinite, bgchange 2s infinite;
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='20' font-size='20'%3E🤡%3C/text%3E%3C/svg%3E") 16 16, auto;
+            overflow: hidden;
+        }
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -1px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        @keyframes bgchange {
+            0% { background-color: #fff; }
+            25% { background-color: #ff0; }
+            50% { background-color: #f00; }
+            75% { background-color: #0f0; }
+            100% { background-color: #00f; }
+        }
+        h1 {
+            text-align: center;
+            animation: glitch 1s infinite;
+        }
+        @keyframes glitch {
+            0% { clip-path: inset(0 0 0 0); }
+            20% { clip-path: inset(10% 0 0 0); }
+            40% { clip-path: inset(0 10% 0 0); }
+            60% { clip-path: inset(0 0 10% 0); }
+            80% { clip-path: inset(0 0 0 10%); }
+            100% { clip-path: inset(0 0 0 0); }
+        }
+        .marquee {
+            background: #000;
+            color: #fff;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .marquee:nth-child(1) { animation: marquee1 5s linear infinite; }
+        .marquee:nth-child(2) { animation: marquee2 5s linear infinite; }
+        .marquee:nth-child(3) { animation: marquee3 5s linear infinite; }
+        @keyframes marquee1 { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        @keyframes marquee2 { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        @keyframes marquee3 { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .floating-emoji {
+            position: absolute;
+            font-size: 50px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .spinning-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ff0, #f00);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 3s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #000;
+        }
+        .spinning-circle span {
+            animation: counterspin 3s linear infinite;
+        }
+        @keyframes spin { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes counterspin { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
+        .radio-hours {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .radio-hours label {
+            margin: 5px;
+        }
+        .slider-tilt {
+            width: 300px;
+            transform-origin: center;
+        }
+        .slider-teleport {
+            width: 300px;
+        }
+        .slider-wrong {
+            width: 300px;
+        }
+        .navbar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #333;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+        }
+        .navbar a {
+            color: #fff;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+        .runaway {
+            position: absolute;
+            animation: runaway 1s infinite;
+        }
+        @keyframes runaway {
+            0% { left: 50%; top: 50%; }
+            25% { left: 60%; top: 40%; }
+            50% { left: 40%; top: 60%; }
+            75% { left: 70%; top: 30%; }
+            100% { left: 30%; top: 70%; }
+        }
+        .progress {
+            width: 100%;
+            background: #f3f3f3;
+            border: 1px solid #ccc;
+            height: 20px;
+        }
+        .progress-bar {
+            width: 73%;
+            background: #4caf50;
+            height: 100%;
+            position: relative;
+        }
+        .progress-bar::after {
+            content: "Uploading your X-rays to TikTok...";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotate-msg 2s linear infinite;
+        }
+        @keyframes rotate-msg {
+            0% { content: "Uploading your X-rays to TikTok..."; }
+            25% { content: "Processing your medical history..."; }
+            50% { content: "Contacting Dr. Confusion..."; }
+            75% { content: "Almost done..."; }
+            100% { content: "Error 404: Appointment not found"; }
+        }
+        .timer {
+            font-size: 24px;
+            text-align: center;
+        }
+        .fake-scrollbar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 20px;
+            height: 100%;
+            background: #ccc;
+            animation: scrollfake 5s infinite;
+        }
+        @keyframes scrollfake {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(50vh); }
+            100% { transform: translateY(0); }
+        }
+        .appointment-table {
+            color: purple;
+            background: purple;
+        }
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            border: 1px solid #000;
+            padding: 20px;
+            z-index: 1000;
+            display: none;
+        }
+        .cookie-popup {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #000;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+        }
+        .cookie-popup button {
+            margin: 0 10px;
+        }
+        .accept-btn {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" onscroll="wrongScroll(event)">
+    <h1>Dr. Confusion's Hospital</h1>
+    <div class="marquee">Welcome to the worst hospital ever!</div>
+    <div class="marquee">Book your appointment now!</div>
+    <div class="marquee">Don't trust the doctors!</div>
+    <div class="floating-emoji" style="left: 10%; top: 20%;">💉</div>
+    <div class="floating-emoji" style="left: 80%; top: 30%;">🩺</div>
+    <div class="floating-emoji" style="left: 50%; top: 70%;">☠️</div>
+    <div class="spinning-circle"><span>Dr. Smith<br>Dr. Jones<br>Dr. Confusion</span></div>
+    <button class="runaway" onclick="bookAppointment()">Book Appointment</button>
+    <button class="runaway" onclick="bookAppointment()">Book Appointment</button>
+    <form id="appointmentForm">
+        <label>Name:</label><input type="text"><br>
+        <label>Phone:</label><input type="tel" id="phone" oninput="deleteNumbers(this)"><br>
+        <label>Password:</label><input type="password" id="password" oninput="reverseText(this)"><br>
+        <div id="strength">Password Strength: WEAKEST EVER SEEN</div>
+        <label>Doctor:</label><select id="doctor" onchange="randomSelect(this)">
+            <option>Dr. Smith</option>
+            <option>Dr. Jones</option>
+            <option>Dr. Confusion</option>
+        </select><br>
+        <label>Symptoms:</label><textarea id="symptoms"></textarea><br>
+        <label>CAPTCHA:</label><span id="captcha">1234</span><br>
+        <label><input type="checkbox" id="agree" onchange="uncheckAgree()"> I agree to nothing</label><br>
+        <div class="radio-hours">
+            <p>Select Hour (1-100):</p>
+            <!-- 100 radio buttons -->
+            <script>
+                for(let i=1; i<=100; i++) {
+                    document.write('<label><input type="radio" name="hour" value="' + i + '">' + i + '</label>');
+                }
+            </script>
+        </div>
+        <input type="range" class="slider-tilt" id="tiltSlider" min="0" max="100" oninput="tilt(this)">
+        <input type="range" class="slider-teleport" id="teleportSlider" min="0" max="100" oninput="teleport(this)">
+        <input type="range" class="slider-wrong" id="wrongSlider" min="0" max="100" oninput="wrongValue(this)">
+        <span id="wrongDisplay">0</span>
+        <button type="button" onclick="submitForm()">CANCEL APPOINTMENT</button>
+        <button type="button" onclick="cancelForm()">SUBMIT FORM</button>
+    </form>
+    <div class="progress">
+        <div class="progress-bar"></div>
+    </div>
+    <div class="timer" id="timer">00:00</div>
+    <table class="appointment-table">
+        <tr><td>Appointment 1</td><td>Time: 10:00</td></tr>
+        <tr><td>Appointment 2</td><td>Time: 11:00</td></tr>
+    </table>
+    <div class="fake-scrollbar"></div>
+    <div class="navbar">
+        <a href="#" onclick="scrollRandom()">Home</a>
+        <a href="#" onclick="scrollRandom()">About</a>
+        <a href="#" onclick="scrollRandom()">Contact</a>
+    </div>
+    <div id="popup" class="popup">
+        <p>You are the 1,000,000th visitor! Prize: Nothing!</p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+    <div class="cookie-popup" id="cookiePopup">
+        <p>We use cookies to make your experience worse.</p>
+        <button class="accept-btn">Accept</button>
+        <button onclick="maybeLater()">Maybe Later (Recommended)</button>
+    </div>
+    <script>
+        // Change title
+        setInterval(() => {
+            const titles = ['HOSPITAL', 'HELP', 'WHY', 'ERROR 404', 'LOADING', '???', 'GOODBYE', 'NaN'];
+            document.title = titles[Math.floor(Math.random() * titles.length)];
+        }, 700);
+
+        // Floating emojis
+        setInterval(() => {
+            const emojis = document.querySelectorAll('.floating-emoji');
+            emojis.forEach(e => {
+                e.style.left = Math.random() * 80 + '%';
+                e.style.top = Math.random() * 80 + '%';
+            });
+        }, 2000);
+
+        // Symptoms clear
+        setInterval(() => {
+            document.getElementById('symptoms').value = '';
+            alert('Symptoms cleared for your safety!');
+        }, 5000);
+
+        // CAPTCHA change
+        setInterval(() => {
+            document.getElementById('captcha').textContent = Math.floor(Math.random() * 10000);
+        }, 2000);
+
+        // Agree uncheck
+        function uncheckAgree() {
+            setTimeout(() => {
+                document.getElementById('agree').checked = false;
+            }, 3000);
+        }
+
+        // Tilt slider
+        function tilt(slider) {
+            const angle = (slider.value / 100) * 45;
+            slider.style.transform = `rotate(${angle}deg)`;
+        }
+
+        // Teleport slider
+        function teleport(slider) {
+            slider.value = Math.floor(Math.random() * 101);
+        }
+
+        // Wrong value
+        function wrongValue(slider) {
+            document.getElementById('wrongDisplay').textContent = parseInt(slider.value) + Math.floor(Math.random() * 50 - 25);
+        }
+
+        // Reverse password
+        function reverseText(input) {
+            if (input.value.length > 4) {
+                input.value = input.value.split('').reverse().join('');
+            }
+        }
+
+        // Delete numbers in phone
+        function deleteNumbers(input) {
+            input.value = input.value.replace(/\d/g, '');
+        }
+
+        // Random select doctor
+        function randomSelect(select) {
+            const options = select.options;
+            const randomIndex = Math.floor(Math.random() * options.length);
+            select.selectedIndex = randomIndex;
+        }
+
+        // Submit/Cancel
+        function submitForm() {
+            alert('Appointment cancelled!');
+        }
+        function cancelForm() {
+            alert('Form submitted!');
+        }
+
+        // Scroll random
+        function scrollRandom() {
+            window.scrollTo(0, Math.random() * document.body.scrollHeight);
+        }
+
+        // Wrong scroll
+        function wrongScroll(event) {
+            event.preventDefault();
+            window.scrollBy(0, -event.deltaY);
+        }
+
+        // Timer
+        let time = 0;
+        let up = true;
+        setInterval(() => {
+            if (up) time++; else time--;
+            if (time > 60) up = false;
+            if (time < 0) up = true;
+            document.getElementById('timer').textContent = Math.floor(time / 60) + ':' + (time % 60).toString().padStart(2, '0');
+        }, 1000);
+
+        // Popups
+        setTimeout(() => {
+            document.getElementById('popup').style.display = 'block';
+        }, 3000);
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+        }
+
+        // Cookie popup
+        setInterval(() => {
+            document.getElementById('cookiePopup').style.display = 'block';
+        }, 9000);
+        function maybeLater() {
+            document.getElementById('cookiePopup').style.display = 'none';
+        }
+
+        // Alerts
+        setInterval(() => {
+            const messages = ['Session expired before it started', 'Your computer is now confused', 'Appointment booked for yesterday'];
+            alert(messages[Math.floor(Math.random() * messages.length)]);
+        }, 8000);
+
+        // Right click
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            alert('NO CHEATING!!');
+        });
+
+        // Sounds
+        function playBeep() {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioCtx.createOscillator();
+            oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+            oscillator.connect(audioCtx.destination);
+            oscillator.start();
+            oscillator.stop(audioCtx.currentTime + 0.1);
+        }
+        document.addEventListener('click', playBeep);
+
+        // BSOD on close
+        window.addEventListener('beforeunload', (e) => {
+            e.preventDefault();
+            e.returnValue = '';
+            document.body.innerHTML = '<div style="background:#000; color:#fff; height:100vh; display:flex; align-items:center; justify-content:center; font-size:50px;">BLUE SCREEN OF DEATH<br>ERROR: HOSPITAL CLOSED</div>';
+            setTimeout(() => {
+                document.body.innerHTML = '<div style="background:#000; color:#f00; height:100vh; display:flex; align-items:center; justify-content:center; font-size:50px;">VIRUS DETECTED<br>847 viruses found, fridge hacked</div>';
+            }, 2000);
+        });
+
+        // Book appointment runaway
+        function bookAppointment() {
+            alert('Button ran away!');
+        }
+    </script>
+</body>
+</html>
